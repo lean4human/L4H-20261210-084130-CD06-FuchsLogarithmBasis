@@ -24,6 +24,30 @@
           "value": "若能在由原状态空间的一组基诱导的坐标下将自变量矩阵对角化，计算可访问信息上界时就能逐项求出该矩阵的对数。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one rules out dimension zero and invertible difference rules out dimension one. The t equal to zero argument is identity and the t equal to one argument is included. Positive definiteness ensures the inverse square roots exist throughout the intended interval.",
+        "correspondence": {
+          "conclusion": "For every admissible pair and every positive t in the unit interval, there exists a common unitary of original dimension d whose induced coordinates make the full logarithm argument diagonal.",
+          "correspondence": "The definitions and universal statement match the frozen qutrit-refutation claim text after renaming. For a fixed U, diagonalizing at t equal to one is equivalent to diagonalizing the fixed sandwich and hence at all t, establishing the source’s common-basis quantifier.",
+          "definitions": "Equations (3.233)–(3.237) specify column stacking and the Kronecker sum. Equations (3.143), (3.241)–(3.244) specify the difference, lifted state, lifted difference and the relative-congruence logarithm argument. The frozen definitions implement these directly.",
+          "hypotheses": "The density matrices are finite-dimensional, complex, Hermitian positive definite and trace one. The physical-state difference is invertible as explicitly assumed before Eq. (3.243). Positive t ranges over the nonzero part of the prior interval in Eq. (3.139).",
+          "reviewer": "site-review-22wSTQ9eowHUlehRjzbwt2Y7DmdY7wFj7LpXyP0RUnU",
+          "scope": "The question is the universal faithful finite-dimensional physical-basis assertion immediately after Eq. (3.244). It is independent of obtaining a more compact evaluation of L(t) or a complete classification of pairs. The cited fixed result is the subsequent disproof of this assertion.",
+          "source_statement": "The final paragraph of §3.5.3, printed page 78, explicitly asks whether there exists a basis representing the original density operators such that the matrix appearing in the logarithm in Eq. (3.244) is diagonal."
+        },
+        "dependencies": "The target imports Mathlib only, using matrices, Kronecker products, CFC.sqrt, inverse and IsDiag. The fixed solution imports the archived TrureTuring module and applies the result to the definitionally matching claim. Target elaboration and proof verification belong to server and repository CI.",
+        "domains": "Matrices have index Fin d over ℂ, t is real, the physical basis is in Matrix.unitaryGroup (Fin d) ℂ, and the Kronecker sum and logarithm argument have index Fin d × Fin d.",
+        "evidence": {
+          "audit_sha256": "97ca223899192536c22ed27781edc1c87156c3f479cadc560915ffe7b0ea3ffd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7990b7647ce91fcb3b351c7161794ef30fd5200db1ea9332dd398dfe3bfc3f3"
+        },
+        "nonvacuity": "The archived qutrit refutation proves the two states are positive definite, trace one, and have invertible difference, then applies the asserted proposition with t equal to one. These witnesses show that the assumptions are jointly satisfiable.",
+        "preparer": "site-publication-0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
+        "reviewer": "site-review-22wSTQ9eowHUlehRjzbwt2Y7DmdY7wFj7LpXyP0RUnU",
+        "source_sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78",
+        "target_digest": "8ed3369b4711fbaff5f5d712d46269ae240b66d6a0bb192826d75047523d5323"
+      },
       "source": {
         "authors": [
           "Christopher A. Fuchs"
@@ -34,7 +58,7 @@
         "revision": "0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
         "sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ed3369b4711fbaff5f5d712d46269ae240b66d6a0bb192826d75047523d5323"
     }
   }
