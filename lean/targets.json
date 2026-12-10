@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084130-CD06-FuchsLogarithmBasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\rho_0,\\rho_1\\) be density matrices in finite dimension \\(d\\). For a \\(d\\times d\\) matrix \\(X\\), write\n$$\nK(X)=I_d\\otimes X+\\overline{X}\\otimes I_d,\n$$\nwhere the bar denotes entrywise complex conjugation. In a candidate orthonormal basis of the original Hilbert space, given by a unitary \\(U\\), set \\(\\rho_j^{(U)}=U^\\dagger\\rho_jU\\), \\(\\widetilde{\\rho}_0=K(\\rho_0^{(U)})\\), and \\(\\widetilde{\\Delta}=K(\\rho_1^{(U)}-\\rho_0^{(U)})\\).\n\nFor every such pair and every \\(0<t\\le 1\\), does there exist a unitary \\(U\\) for which the following \\(d^2\\times d^2\\) matrix is diagonal in the coordinates obtained by stacking the columns?\n$$\nI_{d^2}+t\\,\\widetilde{\\rho}_0^{-1/2}\\,\\widetilde{\\Delta}\\,\\widetilde{\\rho}_0^{-1/2}.\n$$\nFor a fixed \\(U\\), every off-diagonal entry is \\(t\\) times a coefficient independent of \\(t\\). Thus the same \\(U\\) works at every positive \\(t\\) if it works at one.",
+          "title": "Fuchs’s question on diagonalizing the matrix inside the logarithm for the accessible information bound",
+          "value": "A diagonal argument in coordinates induced by a basis of the original state space would make the matrix logarithm in the calculation of the upper bound on accessible information an entrywise calculation."
+        },
+        "zh": {
+          "statement": "设 \\(\\rho_0,\\rho_1\\) 为有限维 \\(d\\) 下的密度矩阵。对任一 \\(d\\times d\\) 矩阵 \\(X\\)，记\n$$\nK(X)=I_d\\otimes X+\\overline{X}\\otimes I_d,\n$$\n其中横线表示逐项复共轭。用酉矩阵 \\(U\\) 表示原希尔伯特空间上一组候选的标准正交基，并记 \\(\\rho_j^{(U)}=U^\\dagger\\rho_jU\\)、\\(\\widetilde{\\rho}_0=K(\\rho_0^{(U)})\\)、\\(\\widetilde{\\Delta}=K(\\rho_1^{(U)}-\\rho_0^{(U)})\\)。\n\n对每一对这样的密度矩阵及每个 \\(0<t\\le 1\\)，是否存在酉矩阵 \\(U\\)，使得下列 \\(d^2\\times d^2\\) 矩阵在按列堆叠所得的坐标下为对角矩阵？\n$$\nI_{d^2}+t\\,\\widetilde{\\rho}_0^{-1/2}\\,\\widetilde{\\Delta}\\,\\widetilde{\\rho}_0^{-1/2}.\n$$\n固定 \\(U\\) 后，自变量矩阵的每个非对角元都是某个与 \\(t\\) 无关的数乘以 \\(t\\)。因此，同一个 \\(U\\) 若在某个正 \\(t\\) 下可行，就在每个正 \\(t\\) 下可行。",
+          "title": "Fuchs 关于可访问信息上界中对数自变量矩阵的基底问题",
+          "value": "若能在由原状态空间的一组基诱导的坐标下将自变量矩阵对角化，计算可访问信息上界时就能逐项求出该矩阵的对数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christopher A. Fuchs"
+        ],
+        "locator": "§3.5.3, “Kronecker Product Methods,” printed p. 78 (PDF p. 87), the final paragraph immediately after Eq. (3.244), beginning “Eq. (3.244) contains the algorithm”.",
+        "path": "README.md",
+        "prior_credit": "Christopher A. Fuchs posed the question after Eq. (3.244). The TrureTuring contributors’ formal refutation is D5.S3.Quantum.Foundation.FuchsLogarithmBasisRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
+        "sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78"
+      },
+      "state": "preparing",
+      "target_digest": "8ed3369b4711fbaff5f5d712d46269ae240b66d6a0bb192826d75047523d5323"
+    }
+  }
 }
