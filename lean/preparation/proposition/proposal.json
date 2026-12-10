@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\rho_0,\\rho_1\\) be density matrices in finite dimension \\(d\\).",
+      "id": "finite-density-states",
+      "lean_fragment": "∀ (d : ℕ) (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ), ρ₀.PosDef → ρ₁.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both matrices are complex Hermitian positive definite with trace one, and \\(\\rho_1-\\rho_0\\) is invertible.",
+      "id": "density-and-difference-assumptions",
+      "lean_fragment": "ρ₀.PosDef → ρ₁.PosDef →\n    ρ₀.trace = 1 → ρ₁.trace = 1 → (ρ₁ - ρ₀).det ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a \\(d\\times d\\) matrix \\(X\\), write\n$$\nK(X)=I_d\\otimes X+\\overline{X}\\otimes I_d,\n$$\nwhere the bar denotes entrywise complex conjugation.",
+      "id": "kronecker-sum",
+      "lean_fragment": "(1 : Matrix (Fin d) (Fin d) ℂ) ⊗ₖ X + X.map star ⊗ₖ (1 : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a candidate orthonormal basis of the original Hilbert space, given by a unitary \\(U\\), set \\(\\rho_j^{(U)}=U^\\dagger\\rho_jU\\), \\(\\widetilde{\\rho}_0=K(\\rho_0^{(U)})\\), and \\(\\widetilde{\\Delta}=K(\\rho_1^{(U)}-\\rho_0^{(U)})\\).",
+      "id": "physical-basis",
+      "lean_fragment": "∃ U ∈ unitaryGroup (Fin d) ℂ,\n        (fuchsLogArgument (star U * ρ₀ * U) (star U * ρ₁ * U) t).IsDiag",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nI_{d^2}+t\\,\\widetilde{\\rho}_0^{-1/2}\\,\\widetilde{\\Delta}\\,\\widetilde{\\rho}_0^{-1/2}.\n$$",
+      "id": "logarithm-argument",
+      "lean_fragment": "1 + (t : ℂ) • ((CFC.sqrt (fuchsKroneckerSum ρ₀))⁻¹ * fuchsKroneckerSum (ρ₁ - ρ₀) * (CFC.sqrt (fuchsKroneckerSum ρ₀))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair and every \\(0<t\\le 1\\), does there exist a unitary \\(U\\) for which the following \\(d^2\\times d^2\\) matrix is diagonal in the coordinates obtained by stacking the columns?",
+      "id": "positive-quantified-diagonality",
+      "lean_fragment": "∀ t : ℝ, 0 < t → t ≤ 1 →\n      ∃ U ∈ unitaryGroup (Fin d) ℂ,\n        (fuchsLogArgument (star U * ρ₀ * U) (star U * ρ₁ * U) t).IsDiag",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed \\(U\\), every off-diagonal entry is \\(t\\) times a coefficient independent of \\(t\\). Thus the same \\(U\\) works at every positive \\(t\\) if it works at one.",
+      "id": "independence-of-t",
+      "lean_fragment": "∀ t : ℝ, 0 < t → t ≤ 1 →\n      ∃ U ∈ unitaryGroup (Fin d) ℂ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the original finite-dimensional faithful-state question with a common unitary basis of the state space, the explicit Kronecker sums, the relative-congruence sandwich and the required diagonal condition. The registered fixed upstream theorem gives a negative answer at a faithful qutrit pair.",
+      "credit": "Christopher A. Fuchs asked this question immediately after equation (3.244) in his dissertation, arXiv:quant-ph/9601020v1, printed page 78. The subsequent formal refutation is credited to TrureTuring contributors at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, declaration D5.S3.Quantum.Foundation.FuchsLogarithmBasisRefutation.result.",
+      "motivation": "Fuchs seeks a practical evaluation of the bound L(t) on accessible information. A diagonal logarithm argument in induced physical coordinates would allow its logarithm to be computed entrywise.",
+      "statement": "Let \\(\\rho_0,\\rho_1\\) be density matrices in finite dimension \\(d\\). For a \\(d\\times d\\) matrix \\(X\\), write\n$$\nK(X)=I_d\\otimes X+\\overline{X}\\otimes I_d,\n$$\nwhere the bar denotes entrywise complex conjugation. In a candidate orthonormal basis of the original Hilbert space, given by a unitary \\(U\\), set \\(\\rho_j^{(U)}=U^\\dagger\\rho_jU\\), \\(\\widetilde{\\rho}_0=K(\\rho_0^{(U)})\\), and \\(\\widetilde{\\Delta}=K(\\rho_1^{(U)}-\\rho_0^{(U)})\\).\n\nFor every such pair and every \\(0<t\\le 1\\), does there exist a unitary \\(U\\) for which the following \\(d^2\\times d^2\\) matrix is diagonal in the coordinates obtained by stacking the columns?\n$$\nI_{d^2}+t\\,\\widetilde{\\rho}_0^{-1/2}\\,\\widetilde{\\Delta}\\,\\widetilde{\\rho}_0^{-1/2}.\n$$\nFor a fixed \\(U\\), every off-diagonal entry is \\(t\\) times a coefficient independent of \\(t\\). Thus the same \\(U\\) works at every positive \\(t\\) if it works at one.",
+      "title": "Fuchs’s question on diagonalizing the matrix inside the logarithm for the accessible information bound"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题明确给出有限维复正定密度矩阵、状态差可逆、共同酉基变换、Kronecker 和以及对数自变量的对角条件。登记的固定上游声明以三维正定状态对否证完整命题。",
+      "credit": "原问题由 Christopher A. Fuchs 在博士论文 arXiv:quant-ph/9601020v1 印刷第 78 页式 (3.244) 后提出。后续形式化否证归功于 TrureTuring 贡献者，固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 D5.S3.Quantum.Foundation.FuchsLogarithmBasisRefutation.result。",
+      "motivation": "Fuchs 希望简化可访问信息上界 L(t) 的计算。若原状态空间的标准正交基诱导的坐标能使对数自变量对角化，矩阵对数便可逐个对角元求出。",
+      "statement": "设 \\(\\rho_0,\\rho_1\\) 为有限维 \\(d\\) 下的密度矩阵。对任一 \\(d\\times d\\) 矩阵 \\(X\\)，记\n$$\nK(X)=I_d\\otimes X+\\overline{X}\\otimes I_d,\n$$\n其中横线表示逐项复共轭。用酉矩阵 \\(U\\) 表示原希尔伯特空间上一组候选的标准正交基，并记 \\(\\rho_j^{(U)}=U^\\dagger\\rho_jU\\)、\\(\\widetilde{\\rho}_0=K(\\rho_0^{(U)})\\)、\\(\\widetilde{\\Delta}=K(\\rho_1^{(U)}-\\rho_0^{(U)})\\)。\n\n对每一对这样的密度矩阵及每个 \\(0<t\\le 1\\)，是否存在酉矩阵 \\(U\\)，使得下列 \\(d^2\\times d^2\\) 矩阵在按列堆叠所得的坐标下为对角矩阵？\n$$\nI_{d^2}+t\\,\\widetilde{\\rho}_0^{-1/2}\\,\\widetilde{\\Delta}\\,\\widetilde{\\rho}_0^{-1/2}.\n$$\n固定 \\(U\\) 后，自变量矩阵的每个非对角元都是某个与 \\(t\\) 无关的数乘以 \\(t\\)。因此，同一个 \\(U\\) 若在某个正 \\(t\\) 下可行，就在每个正 \\(t\\) 下可行。",
+      "title": "Fuchs 关于可访问信息上界中对数自变量矩阵的基底问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084130-CD06-FuchsLogarithmBasis",
+  "review_scope": {
+    "boundary_cases": "Trace one rules out dimension zero and invertible difference rules out dimension one. The t equal to zero argument is identity and the t equal to one argument is included. Positive definiteness ensures the inverse square roots exist throughout the intended interval.",
+    "correspondence": {
+      "conclusion": "For every admissible pair and every positive t in the unit interval, there exists a common unitary of original dimension d whose induced coordinates make the full logarithm argument diagonal.",
+      "correspondence": "The definitions and universal statement match the frozen qutrit-refutation claim text after renaming. For a fixed U, diagonalizing at t equal to one is equivalent to diagonalizing the fixed sandwich and hence at all t, establishing the source’s common-basis quantifier.",
+      "definitions": "Equations (3.233)–(3.237) specify column stacking and the Kronecker sum. Equations (3.143), (3.241)–(3.244) specify the difference, lifted state, lifted difference and the relative-congruence logarithm argument. The frozen definitions implement these directly.",
+      "hypotheses": "The density matrices are finite-dimensional, complex, Hermitian positive definite and trace one. The physical-state difference is invertible as explicitly assumed before Eq. (3.243). Positive t ranges over the nonzero part of the prior interval in Eq. (3.139).",
+      "reviewer": "site-review-22wSTQ9eowHUlehRjzbwt2Y7DmdY7wFj7LpXyP0RUnU",
+      "scope": "The question is the universal faithful finite-dimensional physical-basis assertion immediately after Eq. (3.244). It is independent of obtaining a more compact evaluation of L(t) or a complete classification of pairs. The cited fixed result is the subsequent disproof of this assertion.",
+      "source_statement": "The final paragraph of §3.5.3, printed page 78, explicitly asks whether there exists a basis representing the original density operators such that the matrix appearing in the logarithm in Eq. (3.244) is diagonal."
+    },
+    "dependencies": "The target imports Mathlib only, using matrices, Kronecker products, CFC.sqrt, inverse and IsDiag. The fixed solution imports the archived TrureTuring module and applies the result to the definitionally matching claim. Target elaboration and proof verification belong to server and repository CI.",
+    "domains": "Matrices have index Fin d over ℂ, t is real, the physical basis is in Matrix.unitaryGroup (Fin d) ℂ, and the Kronecker sum and logarithm argument have index Fin d × Fin d.",
+    "nonvacuity": "The archived qutrit refutation proves the two states are positive definite, trace one, and have invertible difference, then applies the asserted proposition with t equal to one. These witnesses show that the assumptions are jointly satisfiable.",
+    "preparer": "site-publication-0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
+    "reviewer": "site-review-22wSTQ9eowHUlehRjzbwt2Y7DmdY7wFj7LpXyP0RUnU",
+    "source_sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78",
+    "target_digest": "8ed3369b4711fbaff5f5d712d46269ae240b66d6a0bb192826d75047523d5323"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christopher A. Fuchs"
+    ],
+    "locator": "§3.5.3, “Kronecker Product Methods,” printed p. 78 (PDF p. 87), the final paragraph immediately after Eq. (3.244), beginning “Eq. (3.244) contains the algorithm”.",
+    "path": "README.md",
+    "prior_credit": "Christopher A. Fuchs posed the question after Eq. (3.244). The TrureTuring contributors’ formal refutation is D5.S3.Quantum.Foundation.FuchsLogarithmBasisRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "0791ea43fe36f9c3fab5f4c739704d54f07ba1df",
+    "sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78"
+  },
+  "source_digest": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78",
+  "sources": {
+    "README.md": {
+      "sha256": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Kronecker MatrixOrder ComplexOrder\n\nnoncomputable def fuchsKroneckerSum {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  (1 : Matrix (Fin d) (Fin d) ℂ) ⊗ₖ X + X.map star ⊗ₖ (1 : Matrix (Fin d) (Fin d) ℂ)\n\nnoncomputable def fuchsLogArgument {d : ℕ} (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (t : ℝ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  1 + (t : ℂ) • ((CFC.sqrt (fuchsKroneckerSum ρ₀))⁻¹ * fuchsKroneckerSum (ρ₁ - ρ₀) * (CFC.sqrt (fuchsKroneckerSum ρ₀))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ), ρ₀.PosDef → ρ₁.PosDef →\n    ρ₀.trace = 1 → ρ₁.trace = 1 → (ρ₁ - ρ₀).det ≠ 0 →\n    ∀ t : ℝ, 0 < t → t ≤ 1 →\n      ∃ U ∈ unitaryGroup (Fin d) ℂ,\n        (fuchsLogArgument (star U * ρ₀ * U) (star U * ρ₁ * U) t).IsDiag\n",
+    "state": "preparing",
+    "target_digest": "8ed3369b4711fbaff5f5d712d46269ae240b66d6a0bb192826d75047523d5323"
+  },
+  "target_id": "proposition"
+}
