@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trace one is impossible in dimension zero. In dimension one trace one forces both states to equal the identity, contradicting invertible difference.",
+      "clause": "finite-density-states",
+      "conclusion": "The universal question asks for a diagonal logarithm argument for every admissible pair in the original operator space.",
+      "definitions": "Square matrices over the complex numbers indexed by Fin d represent operators on a finite-dimensional Hilbert space.",
+      "dependencies": "Mathlib Matrix, Fin, Complex and Matrix.PosDef implement these finite-dimensional density matrices.",
+      "hypotheses": "PosDef restricts each density matrix to the invertible Hermitian positive-definite case used before equation (3.239). Trace-one and invertible difference are stated in the next Lean line.",
+      "nonvacuity": "The archived upstream qutrit witness satisfies both positivity and trace conditions, so admissible pairs exist.",
+      "quantifiers": "The dimension and both input states are universally quantified before the choice of the physical unitary.",
+      "scope_and_credit": "Fuchs, printed pages 77–78, fixes a finite matrix representation and assumes invertible density operators. The dossier records this faithful-state scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density states and zero or singular difference are excluded by the stated hypotheses. The log argument is defined even if the Kronecker difference is singular.",
+      "clause": "density-and-difference-assumptions",
+      "conclusion": "All listed hypotheses guard the same existential diagonalization, with no additional assumption that the states commute.",
+      "definitions": "The difference uses the source orientation rho1 minus rho0 from equation (3.143). Over complex finite square matrices, nonzero determinant expresses invertibility.",
+      "dependencies": "The target uses Matrix.PosDef, Matrix.trace and Matrix.det from Mathlib. Its determinant premise concerns the physical-state difference.",
+      "hypotheses": "Positive definiteness includes Hermiticity and invertibility. The trace-one condition makes each state a density operator, and the determinant assumption follows the explicit invertible Delta condition before equation (3.243).",
+      "nonvacuity": "The pinned source proves rho0_posDef, rho1_posDef, rho0_trace, rho1_trace, and delta_det for the qutrit pair used in result.",
+      "quantifiers": "The positivity and normalization assumptions apply to both universally quantified states before quantifying t and U.",
+      "scope_and_credit": "Equation (3.243) uses an inverse of the lifted difference sandwich, which can require an extra condition for the integral formula. The explicit question here concerns the logarithm argument and preserves the source’s stated invertible Delta hypothesis. The registered three-dimensional witness also has invertible lifted difference by the trace-zero spectrum observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition of the sum also makes sense at X equal to zero. The positive-definite state assumption ensures the initial-state Kronecker sum is positive definite.",
+      "clause": "kronecker-sum",
+      "conclusion": "The resulting matrix operates in the d-squared-dimensional column-vectorized space indexed by Fin d × Fin d.",
+      "definitions": "Matrix Kronecker product and entrywise complex star give the two summands exactly. Eq. (3.234) uses column-stacking and Eq. (3.237) uses the transpose in the second summand, equal to entrywise conjugation for Hermitian inputs.",
+      "dependencies": "The scoped Mathlib Kronecker notation and entrywise star implement the exact two summands of the displayed formula.",
+      "hypotheses": "The target applies this general definition only to Hermitian state matrices and their Hermitian difference after a common unitary change.",
+      "nonvacuity": "Every admissible pair gives two actual Kronecker sums, and the archived qutrit case has matrices indexed by Fin 3 × Fin 3.",
+      "quantifiers": "The definition is available for every complex square matrix X of the chosen dimension, including both state and difference inputs.",
+      "scope_and_credit": "The definition follows Fuchs equations (3.233)–(3.237) and (3.242), with the original Hilbert-space coordinate convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is always an available unitary, including for already simultaneously diagonal states. The claim asks whether an appropriate U exists even for noncommuting pairs.",
+      "clause": "physical-basis",
+      "conclusion": "IsDiag is tested in the induced column coordinates from the same original-space basis; the allowed transformations have the conjugate-U tensor U form.",
+      "definitions": "Matrix star on U is conjugate transpose; the two arguments are U dagger rho_j U. Applying the Kronecker sum after changing basis gives the two indicated lifted matrices.",
+      "dependencies": "Mathlib Matrix.unitaryGroup, matrix star and multiplication define the basis change. The already pinned upstream claim uses the exact same operations.",
+      "hypotheses": "Membership in unitaryGroup makes U a change of orthonormal basis and preserves positive definiteness, traces and invertibility of the difference.",
+      "nonvacuity": "The qutrit instance allows all three-dimensional unitaries and the archived theorem gives an obstruction to every such choice.",
+      "quantifiers": "One existential unitary of physical dimension d is shared by both states for each quantified pair and positive t.",
+      "scope_and_credit": "Fuchs explicitly asks for a basis representing the original operators on printed page 78. The formal negative answer concerns the physical-basis restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the matrix is identity. At t equal to one it is the congruence of the second lifted state by the inverse positive root of the first.",
+      "clause": "logarithm-argument",
+      "conclusion": "The full matrix inside the logarithm in equation (3.244) is required to be diagonal, with both inverse-square-root factors and the same sign and order.",
+      "definitions": "The matrix identity has lifted dimension, addition is by complex scalar multiplication of the relative-congruence sandwich, and each inverse factor is the inverse of the positive CFC square root.",
+      "dependencies": "Mathlib CFC.sqrt, matrix inverse, Kronecker product and complex scalar action express the logarithm argument directly.",
+      "hypotheses": "The initial state and its conjugate are positive definite. Thus their Kronecker sum and positive square root are invertible. The mixture stays positive definite over the stated prior interval.",
+      "nonvacuity": "The target has a well-defined logarithm argument for the faithful qutrit witness, including the endpoint t equal to one used in the registered refutation.",
+      "quantifiers": "The logarithm argument is built for the two input matrices and a real t, and is evaluated after the shared unitary conjugation in the target.",
+      "scope_and_credit": "This clause is the matrix inside equation (3.244) of Fuchs, printed page 78. The integral evaluation and its inverse prefactor are separate mathematical questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted endpoint t equal to zero is automatic for any unitary, so the all-prior question is unaffected. The endpoint t equal to one is explicitly included.",
+      "clause": "positive-quantified-diagonality",
+      "conclusion": "The target is the positive proposition corresponding to the yes-or-no question posed immediately after Eq. (3.244). Its negation supplies a negative answer.",
+      "definitions": "IsDiag requires all off-diagonal entries of the d-squared matrix to vanish. The double index is the column-vectorization convention used in equations (3.233) and (3.237).",
+      "dependencies": "Matrix.IsDiag, Matrix.unitaryGroup and the two explicit Mathlib-based definitions provide the complete quantified proposition.",
+      "hypotheses": "The prior interval comes from equation (3.139), and the faithful-density and difference hypotheses continue to govern both state inputs.",
+      "nonvacuity": "The pinned theorem supplies d equal to three and t equal to one, with all state hypotheses verified, and rules out all allowed unitaries.",
+      "quantifiers": "Every admissible pair and every real t in the positive prior interval must admit an original-space unitary, with the pair and t fixed before its existential choice.",
+      "scope_and_credit": "The source asks an open question, credited to Christopher A. Fuchs in arXiv v1. TrureTuring’s result is a later formal refutation of this complete quantified proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the identity is already diagonal. A single successful nonzero t is sufficient for the full prior interval, including zero.",
+      "clause": "independence-of-t",
+      "conclusion": "If the original universal proposition holds, the witness chosen at one diagonalizes A_U and hence every argument in the interval. A common witness for every t immediately implies the Lean formulation.",
+      "definitions": "For fixed U the argument is I plus t times a fixed sandwich A_U. Its off-diagonal entries are exactly t times the corresponding entries of A_U.",
+      "dependencies": "The equivalence follows from the scalar multiplication in fuchsLogArgument, vanishing off-diagonal identity entries and nonzero complex scalar multiplication.",
+      "hypotheses": "The equivalence uses nonzero real t, the stated interval containing one, and the fact that the two transformed state inputs depend on U alone.",
+      "nonvacuity": "The admissible witness in the upstream theorem fails at one, an allowed positive t. This directly refutes the common-basis assertion as well.",
+      "quantifiers": "Although the displayed Lean order is forall positive t then exists U, choosing the witness at t equal to one gives one U that works for every t in the interval.",
+      "scope_and_credit": "This accounts explicitly for the source’s basis independent of t on printed page 77. The article asks for a physical basis making the log argument diagonal, and the later archived theorem refutes that assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7990b7647ce91fcb3b351c7161794ef30fd5200db1ea9332dd398dfe3bfc3f3",
+  "repository": "lean4human/L4H-20261210-084130-CD06-FuchsLogarithmBasis",
+  "reviewer_operation": "site-review-22wSTQ9eowHUlehRjzbwt2Y7DmdY7wFj7LpXyP0RUnU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete question after Eq. (3.244) in arXiv:quant-ph/9601020v1, its definitions and assumptions in Eqs. (3.139), (3.142)–(3.143), (3.233)–(3.244), and all mathematical sentences in the frozen README. The seven anchored clauses cover the density-state domain, positivity and determinant assumptions, column-stacked Kronecker sum, common physical unitary, full matrix argument, positive prior interval and diagonal conclusion. Independence of the physical basis from t follows by choosing t equal to one and factoring the off-diagonal entries. The corresponding Chinese and English publication texts were compared after decoding and the archived KaTeX records match all extracted formulas. The frozen Target is byte-identical to the accepted Lean input and its definitions agree with the pinned upstream positive claim after names and the implicit dimension binder are aligned. The source poses an open question and the separate upstream statement gives its negative answer.",
+  "source_digest": "e09330af8cb28d583c36ee72e5f70c1ce807e7b88169ced7fc594d5ac0efec78",
+  "target_id": "proposition"
+}
